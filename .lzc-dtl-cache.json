@@ -1,0 +1,39 @@
+{
+  "name": "Kaneo",
+  "package": "xyz.mxue.kaneo",
+  "description": "一个专注于简单和高效的开源项目管理平台。自行托管、自定义，让它成为您的。��",
+  "homepage": "https://github.com/usekaneo/kaneo",
+  "author": "usekaneo",
+  "app_features": [],
+  "subdomain": "kaneo",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "backend_1337_1337": {
+      "use": false
+    },
+    "frontend_5173_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_ghcr.io_usekaneo_api_latest": {
+    "originalImage": "ghcr.io/usekaneo/api:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/usekaneo/api:5f3c3e2e85d15a55",
+    "timestamp": "2025-03-29T09:16:22.956Z"
+  },
+  "backend_volume_/app/apps/api/data_action": "emptyDir",
+  "backend_volume_/app/apps/api/data_location": "app_data",
+  "image_ghcr.io_usekaneo_web_latest": {
+    "originalImage": "ghcr.io/usekaneo/web:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/usekaneo/web:84d2519c488fd6d8",
+    "timestamp": "2025-03-29T09:16:46.022Z"
+  }
+}

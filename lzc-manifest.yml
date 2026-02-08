@@ -1,0 +1,35 @@
+lzc-sdk-version: "0.1"
+name: Kaneo
+package: xyz.mxue.kaneo
+version: 0.0.4
+description: 一个专注于简单和高效的开源项目管理平台。自行托管、自定义，让它成为您的。��
+homepage: https://github.com/usekaneo/kaneo
+author: usekaneo
+application:
+  subdomain: kaneo
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://frontend.xyz.mxue.kaneo.lzcapp:80/
+  public_path:
+    - /    
+  ingress:
+    - protocol: tcp
+      port: 1337
+services:
+  backend:
+    image: registry.lazycat.cloud/mxuexxmy/usekaneo/api:5f3c3e2e85d15a55
+    environment:
+      - JWT_ACCESS=lazycatcloud.cloudlazycat
+      - DB_PATH=/app/apps/api/data/kaneo.db
+    user: root
+    binds:
+      - /lzcapp/var/data:/app/apps/api/data
+  frontend:
+    image: registry.lazycat.cloud/mxuexxmy/usekaneo/web:84d2519c488fd6d8
+    user: root
+    environment:
+      - KANEO_API_URL=https://kaneo.${LAZYCAT_BOX_DOMAIN}:1337
